@@ -11,6 +11,6 @@ git push
 
 echo "→ Uploading files to server..."
 scp -q index.html services.html about.html contact.html openclaw:/var/www/jkplabs/
-scp -qr css js openclaw:/var/www/jkplabs/
+scp -qr css js images openclaw:/var/www/jkplabs/
 
 echo "✓ jkplabs.com deployed"

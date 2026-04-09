@@ -7,6 +7,9 @@
   <meta name="description" content="Begin a conversation with JKP Labs.">
   <link rel="stylesheet" href="css/main.css">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='4' fill='%2302020d'/><text x='6' y='22' font-size='16' font-family='monospace' fill='%2300f0ff'>J</text></svg>">
+  <script>
+    (function(){var t=localStorage.getItem('jkplabs-theme');if(t)document.documentElement.setAttribute('data-theme',t);})();
+  </script>
   <style>
     .contact-badge {
       display: inline-flex;
@@ -273,6 +276,11 @@
   </div>
   <div class="footer-bottom">
     <span class="footer-copy">© 2026 JKP Labs. All rights reserved.</span>
+    <button class="theme-toggle" aria-label="Toggle light/dark mode">
+      <div class="theme-toggle-track"><div class="theme-toggle-thumb"></div></div>
+      <span class="theme-toggle-icon">☀</span>
+      <span class="theme-toggle-label">Light Mode</span>
+    </button>
     <div class="footer-status">
       <div class="status-dot"></div>
       All Systems Operational
@@ -280,6 +288,8 @@
   </div>
 </footer>
 
+<script src="js/theme.js"></script>
 <script src="js/main.js"></script>
+<script src="js/chat.js"></script>
 </body>
 </html>
