@@ -3,79 +3,123 @@
 (function () {
   // ─── INJECT HTML ──────────────────────────────────
   const html = `
-    <button class="chat-trigger" id="chatTrigger" aria-label="Open chat">
-      <span class="chat-trigger-icon open">💬</span>
-      <span class="chat-trigger-icon close">✕</span>
+    <!-- Floating trigger button -->
+    <button class="chat-fab" id="chatTrigger" aria-label="Chat with JKP Labs">
+      <svg class="chat-fab-icon chat-fab-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+      </svg>
+      <svg class="chat-fab-icon chat-fab-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+        <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+      </svg>
+      <span class="chat-fab-label">Chat with us</span>
+      <span class="chat-fab-ping"></span>
     </button>
-    <div class="chat-panel" id="chatPanel" role="dialog" aria-label="JKP Labs Assistant">
-      <div class="chat-header">
-        <div class="chat-avatar">⬡</div>
-        <div class="chat-header-info">
-          <div class="chat-header-name">JKP Labs Assistant</div>
-          <div class="chat-header-status">Online</div>
+
+    <!-- Chat window -->
+    <div class="chat-window" id="chatWindow" role="dialog" aria-label="JKP Labs Chat">
+
+      <!-- Header -->
+      <div class="chat-win-header">
+        <div class="chat-win-header-left">
+          <div class="chat-win-avatar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+              <path d="M2 17l10 5 10-5M2 12l10 5 10-5"/>
+            </svg>
+          </div>
+          <div>
+            <div class="chat-win-name">JKP Labs</div>
+            <div class="chat-win-status">
+              <span class="chat-win-dot"></span>
+              AI Consultant · Online
+            </div>
+          </div>
         </div>
+        <button class="chat-win-close" id="chatClose" aria-label="Close chat">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
       </div>
-      <div class="chat-messages" id="chatMessages">
-        <div class="chat-msg assistant">
-          <div class="chat-bubble">
-            Hello. I can answer questions about JKP Labs' services, approach, and engagement model. What would you like to know?
+
+      <!-- Subheader context strip -->
+      <div class="chat-win-context">
+        Ask about our services, process, or how we can help your team.
+      </div>
+
+      <!-- Messages -->
+      <div class="chat-win-messages" id="chatMessages">
+        <div class="chat-msg-row assistant">
+          <div class="chat-msg-avatar">⬡</div>
+          <div class="chat-msg-bubble">
+            Hello — I'm the JKP Labs assistant. I can answer questions about our consulting services, engagement model, and how we work. What would you like to know?
           </div>
         </div>
       </div>
-      <div class="chat-input-area">
+
+      <!-- Input -->
+      <div class="chat-win-input-area">
         <textarea
-          class="chat-input"
+          class="chat-win-input"
           id="chatInput"
-          placeholder="Ask about our services..."
+          placeholder="Type your message…"
           rows="1"
           maxlength="400"
         ></textarea>
-        <button class="chat-send" id="chatSend" aria-label="Send">→</button>
+        <button class="chat-win-send" id="chatSend" aria-label="Send message">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="22" y1="2" x2="11" y2="13"/>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+          </svg>
+        </button>
       </div>
-      <div class="chat-disclaimer">JKPLABS ASSISTANT · RESPONSES ARE AI-GENERATED</div>
+
+      <div class="chat-win-footer">
+        Powered by JKP Labs AI · Restricted to consulting topics
+      </div>
     </div>
   `;
+
   document.body.insertAdjacentHTML('beforeend', html);
 
   // ─── REFS ─────────────────────────────────────────
-  const trigger  = document.getElementById('chatTrigger');
-  const panel    = document.getElementById('chatPanel');
+  const fab      = document.getElementById('chatTrigger');
+  const win      = document.getElementById('chatWindow');
+  const closeBtn = document.getElementById('chatClose');
   const messages = document.getElementById('chatMessages');
   const input    = document.getElementById('chatInput');
   const sendBtn  = document.getElementById('chatSend');
 
-  let isOpen = false;
+  let isOpen    = false;
   let isWaiting = false;
 
-  // ─── TOGGLE ───────────────────────────────────────
-  trigger.addEventListener('click', () => {
-    isOpen = !isOpen;
-    trigger.classList.toggle('open', isOpen);
-    panel.classList.toggle('open', isOpen);
-    if (isOpen) setTimeout(() => input.focus(), 280);
-  });
+  // ─── TOGGLE OPEN/CLOSE ────────────────────────────
+  function openChat() {
+    isOpen = true;
+    fab.classList.add('open');
+    win.classList.add('open');
+    setTimeout(() => input.focus(), 320);
+  }
+  function closeChat() {
+    isOpen = false;
+    fab.classList.remove('open');
+    win.classList.remove('open');
+  }
 
-  // Close on outside click
+  fab.addEventListener('click', () => isOpen ? closeChat() : openChat());
+  closeBtn.addEventListener('click', closeChat);
+
   document.addEventListener('click', e => {
-    if (isOpen && !panel.contains(e.target) && !trigger.contains(e.target)) {
-      isOpen = false;
-      trigger.classList.remove('open');
-      panel.classList.remove('open');
-    }
+    if (isOpen && !win.contains(e.target) && !fab.contains(e.target)) closeChat();
   });
 
-  // ─── AUTO-RESIZE TEXTAREA ─────────────────────────
+  // ─── AUTO-RESIZE INPUT ────────────────────────────
   input.addEventListener('input', () => {
     input.style.height = 'auto';
     input.style.height = Math.min(input.scrollHeight, 100) + 'px';
   });
-
-  // ─── SEND ON ENTER (shift+enter = newline) ────────
   input.addEventListener('keydown', e => {
-    if (e.key === 'Enter' && !e.shiftKey) {
-      e.preventDefault();
-      send();
-    }
+    if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send(); }
   });
   sendBtn.addEventListener('click', send);
 
@@ -85,26 +129,32 @@
   }
 
   function appendMsg(role, text) {
-    const div = document.createElement('div');
-    div.className = `chat-msg ${role}`;
-    div.innerHTML = `<div class="chat-bubble">${escapeHtml(text)}</div>`;
-    messages.appendChild(div);
+    const row = document.createElement('div');
+    row.className = `chat-msg-row ${role}`;
+    if (role === 'assistant') {
+      row.innerHTML = `<div class="chat-msg-avatar">⬡</div><div class="chat-msg-bubble">${escapeHtml(text)}</div>`;
+    } else {
+      row.innerHTML = `<div class="chat-msg-bubble">${escapeHtml(text)}</div>`;
+    }
+    messages.appendChild(row);
     scrollBottom();
-    return div;
   }
 
   function showTyping() {
-    const div = document.createElement('div');
-    div.className = 'chat-msg assistant';
-    div.id = 'chatTyping';
-    div.innerHTML = `<div class="chat-typing"><span></span><span></span><span></span></div>`;
-    messages.appendChild(div);
+    const row = document.createElement('div');
+    row.className = 'chat-msg-row assistant';
+    row.id = 'chatTyping';
+    row.innerHTML = `
+      <div class="chat-msg-avatar">⬡</div>
+      <div class="chat-msg-bubble chat-typing-bubble">
+        <span></span><span></span><span></span>
+      </div>`;
+    messages.appendChild(row);
     scrollBottom();
   }
 
   function removeTyping() {
-    const t = document.getElementById('chatTyping');
-    if (t) t.remove();
+    document.getElementById('chatTyping')?.remove();
   }
 
   function escapeHtml(str) {
@@ -115,10 +165,11 @@
       .replace(/\n/g, '<br>');
   }
 
-  function setWaiting(val) {
-    isWaiting = val;
-    sendBtn.disabled = val;
-    input.disabled = val;
+  function setWaiting(v) {
+    isWaiting = v;
+    sendBtn.disabled = v;
+    input.disabled = v;
+    sendBtn.style.opacity = v ? '0.4' : '';
   }
 
   // ─── SEND ─────────────────────────────────────────
@@ -138,17 +189,10 @@
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ message: text }),
       });
-
       removeTyping();
-
-      if (!res.ok) {
-        const err = await res.json().catch(() => ({}));
-        appendMsg('assistant', err.reply || 'Something went wrong. Please try again.');
-      } else {
-        const data = await res.json();
-        appendMsg('assistant', data.reply || 'No response received.');
-      }
-    } catch (e) {
+      const data = await res.json();
+      appendMsg('assistant', data.reply || 'No response received.');
+    } catch {
       removeTyping();
       appendMsg('assistant', 'Unable to reach the assistant right now. Please try again shortly.');
     } finally {
