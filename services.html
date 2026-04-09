@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Services — JKP Labs</title>
+  <meta name="description" content="JKP Labs service offerings: workflow engineering, app development, product intelligence, and strategic consulting.">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='4' fill='%2302020d'/><text x='6' y='22' font-size='16' font-family='monospace' fill='%2300f0ff'>J</text></svg>">
+</head>
+<body>
+
+<canvas id="bg-canvas"></canvas>
+
+<!-- NAV -->
+<nav>
+  <a href="index.html" class="nav-logo">
+    <div class="logo-mark">J</div>
+    JKP<span>LABS</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="services.html" class="active">Services</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html" class="nav-cta">Engage</a></li>
+  </ul>
+</nav>
+
+<div class="page-content">
+
+  <!-- PAGE HERO -->
+  <div class="page-hero">
+    <div class="page-hero-tag">Services</div>
+    <h1 class="page-hero-title">
+      What We<br><span class="accent">Build.</span>
+    </h1>
+    <p class="page-hero-desc">
+      Each JKP Labs service offering is a complete system — not a task list, not a framework, not a tool. A system designed around your specific outcome.
+    </p>
+  </div>
+
+  <!-- SERVICE DETAIL LIST -->
+  <div class="services-detail">
+
+    <!-- Workflow -->
+    <div class="service-detail-item" id="workflow">
+      <div>
+        <span class="sdl-eyebrow">01 / Quantum Workflow</span>
+        <h2 class="sdl-title">Operational Clarity at Scale</h2>
+        <p class="sdl-body">
+          Most organizations operate with hidden bottlenecks they can't see because they're inside them. We come in from the outside, with instrumentation. We map every handoff, every decision gate, every latency point — then we rebuild the system around the actual work, not the org chart it was inherited from.
+        </p>
+        <p class="sdl-body">
+          The result is a workflow infrastructure that self-reports, self-adjusts, and surfaces problems before they become incidents.
+        </p>
+        <ul class="sdl-features">
+          <li>Full-spectrum process cartography</li>
+          <li>AI-augmented bottleneck detection</li>
+          <li>Automated handoff & escalation logic</li>
+          <li>Real-time operational telemetry</li>
+          <li>Custom tooling where none exists</li>
+        </ul>
+      </div>
+      <div>
+        <img
+          class="sdl-image"
+          src="https://image.pollinations.ai/prompt/abstract%20workflow%20flowchart%20glowing%20neon%20nodes%20dark%20background%20connected%20data%20streams?width=700&height=525&seed=1101&nologo=true&model=flux"
+          alt="Quantum Workflow"
+          loading="lazy"
+        >
+      </div>
+    </div>
+
+    <!-- Apps -->
+    <div class="service-detail-item reverse" id="apps">
+      <div>
+        <span class="sdl-eyebrow">02 / Application Engineering</span>
+        <h2 class="sdl-title">Software That Operates at Your Speed</h2>
+        <p class="sdl-body">
+          We build applications from first principles. No templated architecture, no technology cargo-culting. The stack is chosen for the problem, not the trend. We've built consumer products that scaled to millions of users, and internal tools that eliminated entire job functions.
+        </p>
+        <p class="sdl-body">
+          Every application we ship includes full observability, automated testing, and documentation that allows your team to own it after we're gone.
+        </p>
+        <ul class="sdl-features">
+          <li>Web, mobile, and systems-level software</li>
+          <li>API design and service architecture</li>
+          <li>Real-time systems and data pipelines</li>
+          <li>Performance optimization & scaling</li>
+          <li>Security-first engineering practices</li>
+        </ul>
+      </div>
+      <div>
+        <img
+          class="sdl-image"
+          src="https://image.pollinations.ai/prompt/software%20code%20terminal%20screen%20glowing%20blue%20neon%20dark%20cyberpunk%20programming%20aesthetic%20wide?width=700&height=525&seed=4455&nologo=true&model=flux"
+          alt="App Engineering"
+          loading="lazy"
+        >
+      </div>
+    </div>
+
+    <!-- Intelligence -->
+    <div class="service-detail-item" id="intelligence">
+      <div>
+        <span class="sdl-eyebrow">03 / Product Intelligence</span>
+        <h2 class="sdl-title">Your Product, Made Smarter</h2>
+        <p class="sdl-body">
+          Intelligence isn't a feature you add to a product — it's a layer you build the product on top of. We design data architectures and model integrations that allow your product to learn from usage, adapt to user patterns, and surface insights that your team didn't know to ask for.
+        </p>
+        <p class="sdl-body">
+          We work across the full intelligence stack: data ingestion, feature engineering, model selection, inference architecture, and user-facing presentation.
+        </p>
+        <ul class="sdl-features">
+          <li>Event-stream architecture and analytics</li>
+          <li>Machine learning model integration</li>
+          <li>Recommendation and personalization systems</li>
+          <li>Anomaly detection and alerting</li>
+          <li>LLM-augmented product features</li>
+        </ul>
+      </div>
+      <div>
+        <img
+          class="sdl-image"
+          src="https://image.pollinations.ai/prompt/artificial%20intelligence%20neural%20network%20visualization%20glowing%20purple%20cyan%20dark%20background%20abstract%20brain?width=700&height=525&seed=8832&nologo=true&model=flux"
+          alt="Product Intelligence"
+          loading="lazy"
+        >
+      </div>
+    </div>
+
+    <!-- Consulting -->
+    <div class="service-detail-item reverse" id="consulting">
+      <div>
+        <span class="sdl-eyebrow">04 / Strategic Consulting</span>
+        <h2 class="sdl-title">Decisions That Actually Hold</h2>
+        <p class="sdl-body">
+          Strategic consulting at JKP Labs is not a report-and-recommend engagement. We embed with your leadership, get access to the real numbers, and produce a strategy that accounts for what you told us and what you didn't. The output is a set of clear, prioritized decisions with the evidence that supports them.
+        </p>
+        <p class="sdl-body">
+          We have no interest in making you dependent on us for future clarity. We transfer the thinking framework, not just the conclusions.
+        </p>
+        <ul class="sdl-features">
+          <li>Technology and product roadmapping</li>
+          <li>Build vs. buy vs. partner analysis</li>
+          <li>Team structure and capability design</li>
+          <li>Vendor evaluation and selection</li>
+          <li>Digital transformation planning</li>
+        </ul>
+      </div>
+      <div>
+        <img
+          class="sdl-image"
+          src="https://image.pollinations.ai/prompt/strategic%20planning%20holographic%20data%20visualization%20dark%20office%20neon%20screens%20cyberpunk%20boardroom?width=700&height=525&seed=2290&nologo=true&model=flux"
+          alt="Strategic Consulting"
+          loading="lazy"
+        >
+      </div>
+    </div>
+
+    <!-- UX -->
+    <div class="service-detail-item" id="ux">
+      <div>
+        <span class="sdl-eyebrow">05 / Neural UX Design</span>
+        <h2 class="sdl-title">Interface as Competitive Advantage</h2>
+        <p class="sdl-body">
+          Design at JKP Labs starts with cognitive architecture — how users form mental models, what causes friction at the attentional level, where interfaces lose the user before the user knows they're lost. We don't design for aesthetics first. We design for clarity first, and the aesthetics carry the clarity.
+        </p>
+        <p class="sdl-body">
+          The output is a design system — not a mockup. A system that scales to every screen, every edge case, and every future state your product will need.
+        </p>
+        <ul class="sdl-features">
+          <li>User research and journey mapping</li>
+          <li>Information architecture design</li>
+          <li>Interactive prototyping</li>
+          <li>Design system creation</li>
+          <li>Accessibility-first implementation</li>
+        </ul>
+      </div>
+      <div>
+        <img
+          class="sdl-image"
+          src="https://image.pollinations.ai/prompt/UI%20design%20interface%20holographic%20screens%20floating%20panels%20dark%20neon%20futuristic%20designer%20workspace%20blue?width=700&height=525&seed=6641&nologo=true&model=flux"
+          alt="Neural UX Design"
+          loading="lazy"
+        >
+      </div>
+    </div>
+
+    <!-- Integration -->
+    <div class="service-detail-item reverse" id="integration">
+      <div>
+        <span class="sdl-eyebrow">06 / Autonomous Integration</span>
+        <h2 class="sdl-title">Infrastructure That Operates Itself</h2>
+        <p class="sdl-body">
+          Integration debt is the silent killer of engineering velocity. We audit, redesign, and rebuild your service integration layer — replacing brittle point-to-point connections with a resilient, observable, self-healing architecture. When a dependency fails, your system handles it. You find out later.
+        </p>
+        <p class="sdl-body">
+          We specialize in high-stakes integration scenarios: legacy system modernization, real-time data pipelines, and event-driven architectures at scale.
+        </p>
+        <ul class="sdl-features">
+          <li>API gateway and event bus design</li>
+          <li>Legacy system modernization</li>
+          <li>CI/CD pipeline architecture</li>
+          <li>Cloud infrastructure design</li>
+          <li>Monitoring and observability systems</li>
+        </ul>
+      </div>
+      <div>
+        <img
+          class="sdl-image"
+          src="https://image.pollinations.ai/prompt/server%20infrastructure%20interconnected%20nodes%20glowing%20network%20dark%20neon%20green%20cyberpunk%20technology?width=700&height=525&seed=5509&nologo=true&model=flux"
+          alt="Autonomous Integration"
+          loading="lazy"
+        >
+      </div>
+    </div>
+
+  </div><!-- /services-detail -->
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <h2 class="cta-title reveal">Not Sure Where to Start?</h2>
+    <p class="cta-desc reveal">We offer a no-commitment diagnostic session. One conversation with our team will tell you where the leverage points are.</p>
+    <div class="reveal">
+      <a href="contact.html" class="btn-primary">Request a Diagnostic →</a>
+    </div>
+  </section>
+
+</div><!-- /page-content -->
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="index.html" class="nav-logo" style="text-decoration:none">
+        <div class="logo-mark">J</div>
+        JKP<span style="color:var(--cyan)">LABS</span>
+      </a>
+      <p>We architect the systems that define what organizations are capable of. Intelligence. Engineered.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#workflow">Quantum Workflow</a></li>
+        <li><a href="#apps">App Engineering</a></li>
+        <li><a href="#intelligence">Product Intelligence</a></li>
+        <li><a href="#consulting">Consulting</a></li>
+        <li><a href="#ux">Neural UX</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="about.html">About</a></li>
+        <li><a href="about.html#team">Team</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Legal</h4>
+      <ul>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms of Service</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">© 2026 JKP Labs. All rights reserved.</span>
+    <div class="footer-status">
+      <div class="status-dot"></div>
+      All Systems Operational
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

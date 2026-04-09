@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact — JKP Labs</title>
+  <meta name="description" content="Begin a conversation with JKP Labs.">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='4' fill='%2302020d'/><text x='6' y='22' font-size='16' font-family='monospace' fill='%2300f0ff'>J</text></svg>">
+  <style>
+    .contact-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 48px;
+    }
+    .contact-badge .dot { width: 6px; height: 6px; background: var(--green); border-radius: 50%; animation: pulse 2s infinite; }
+    .radar-wrap {
+      position: relative;
+      width: 200px; height: 200px;
+      margin: 0 auto 40px;
+    }
+    .radar-ring {
+      position: absolute;
+      border: 1px solid rgba(0,240,255,0.12);
+      border-radius: 50%;
+      top: 50%; left: 50%;
+      transform: translate(-50%,-50%);
+    }
+    .radar-ring:nth-child(1) { width: 60px; height: 60px; border-color: rgba(0,240,255,0.3); }
+    .radar-ring:nth-child(2) { width: 110px; height: 110px; }
+    .radar-ring:nth-child(3) { width: 160px; height: 160px; }
+    .radar-ring:nth-child(4) { width: 200px; height: 200px; }
+    .radar-sweep {
+      position: absolute;
+      top: 50%; left: 50%;
+      width: 100px; height: 1px;
+      transform-origin: left center;
+      background: linear-gradient(to right, transparent, var(--cyan));
+      animation: sweep 3s linear infinite;
+      opacity: 0.6;
+    }
+    .radar-dot {
+      position: absolute;
+      width: 4px; height: 4px;
+      background: var(--cyan);
+      border-radius: 50%;
+      box-shadow: 0 0 6px var(--cyan);
+    }
+    @keyframes sweep {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    .contact-grid-wrapper {
+      position: relative;
+      z-index: 10;
+      padding: 0 48px 120px;
+    }
+  </style>
+</head>
+<body>
+
+<canvas id="bg-canvas"></canvas>
+
+<!-- NAV -->
+<nav>
+  <a href="index.html" class="nav-logo">
+    <div class="logo-mark">J</div>
+    JKP<span>LABS</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html" class="nav-cta active">Engage</a></li>
+  </ul>
+</nav>
+
+<div class="page-content">
+
+  <!-- PAGE HERO -->
+  <div class="page-hero" style="text-align:center;max-width:900px">
+    <div class="contact-badge"><div class="dot"></div> Accepting New Engagements</div>
+    <h1 class="page-hero-title" style="font-size:clamp(52px,8vw,100px)">
+      Let's Build<br><span class="accent">Something Real.</span>
+    </h1>
+    <p class="page-hero-desc" style="margin:0 auto">
+      We respond to every inquiry. If there's a fit, we'll know within one conversation.
+      If there isn't, we'll tell you why and point you somewhere useful.
+    </p>
+  </div>
+
+  <!-- CONTACT GRID -->
+  <div class="contact-grid-wrapper">
+    <div class="contact-content" style="max-width:1100px">
+
+      <!-- LEFT INFO -->
+      <div class="contact-info">
+
+        <div class="radar-wrap reveal" style="margin-bottom:60px">
+          <div class="radar-ring"></div>
+          <div class="radar-ring"></div>
+          <div class="radar-ring"></div>
+          <div class="radar-ring"></div>
+          <div class="radar-sweep"></div>
+          <div class="radar-dot" style="top:38%;left:62%"></div>
+          <div class="radar-dot" style="top:55%;left:30%;background:var(--purple);box-shadow:0 0 6px var(--purple)"></div>
+          <div class="radar-dot" style="top:28%;left:44%;background:var(--green);box-shadow:0 0 6px var(--green)"></div>
+        </div>
+
+        <h2 class="reveal">Initiate Contact</h2>
+        <p class="reveal">
+          We work with startups, scale-ups, and enterprise teams — anyone with a real problem that matters and the will to solve it properly. Fill out the form and we'll be in touch within 24 hours.
+        </p>
+
+        <div class="contact-item reveal">
+          <div class="contact-item-icon">📍</div>
+          <div>
+            <span class="contact-item-label">Location</span>
+            <span class="contact-item-value">Distributed — USA · Europe · APAC</span>
+          </div>
+        </div>
+        <div class="contact-item reveal">
+          <div class="contact-item-icon">⚡</div>
+          <div>
+            <span class="contact-item-label">Response Time</span>
+            <span class="contact-item-value">Within 24 hours, guaranteed</span>
+          </div>
+        </div>
+        <div class="contact-item reveal">
+          <div class="contact-item-icon">🔒</div>
+          <div>
+            <span class="contact-item-label">NDA</span>
+            <span class="contact-item-value">Available before any technical discussion</span>
+          </div>
+        </div>
+        <div class="contact-item reveal">
+          <div class="contact-item-icon">✉</div>
+          <div>
+            <span class="contact-item-label">Direct</span>
+            <span class="contact-item-value">hello@jkplabs.com</span>
+          </div>
+        </div>
+
+        <div class="terminal reveal" style="margin-top:48px">
+          <div class="terminal-bar">
+            <div class="terminal-dot red"></div>
+            <div class="terminal-dot yellow"></div>
+            <div class="terminal-dot green"></div>
+            <span style="font-family:'Space Mono',monospace;font-size:10px;color:rgba(107,112,153,0.5);margin-left:8px">jkp — status</span>
+          </div>
+          <div class="terminal-body">
+            <div class="t-cyan">$ jkp capacity --check</div>
+            <div class="t-green">✓ Q2 2026 slots: <span class="t-cyan">2 remaining</span></div>
+            <div class="t-green">✓ Typical engagement: <span class="t-cyan">6–16 weeks</span></div>
+            <div class="t-green">✓ Fast-track available: <span class="t-cyan">yes</span></div>
+            <div class="t-muted">—</div>
+            <div class="t-cyan">$ jkp status</div>
+            <div class="t-green">OPERATIONAL <span class="t-muted">| uptime 99.97%</span></div>
+            <div>&nbsp;</div>
+            <div class="t-cyan">$<span class="t-cursor"></span></div>
+          </div>
+        </div>
+
+      </div><!-- /contact-info -->
+
+      <!-- RIGHT FORM -->
+      <div class="contact-form reveal">
+        <form>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="fname">First Name</label>
+              <input type="text" id="fname" placeholder="Kael" autocomplete="off">
+            </div>
+            <div class="form-group">
+              <label for="lname">Last Name</label>
+              <input type="text" id="lname" placeholder="Morrow" autocomplete="off">
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" placeholder="kael@company.com" autocomplete="off">
+          </div>
+          <div class="form-group">
+            <label for="org">Organization</label>
+            <input type="text" id="org" placeholder="Your company or project" autocomplete="off">
+          </div>
+          <div class="form-group">
+            <label for="service">Area of Interest</label>
+            <select id="service">
+              <option value="" disabled selected>Select a service area</option>
+              <option>Quantum Workflow Engineering</option>
+              <option>Application Development</option>
+              <option>Product Intelligence</option>
+              <option>Strategic Consulting</option>
+              <option>Neural UX Design</option>
+              <option>Autonomous Integration</option>
+              <option>Not sure — need a diagnostic</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="budget">Approximate Budget</label>
+            <select id="budget">
+              <option value="" disabled selected>Select range</option>
+              <option>Under $25k</option>
+              <option>$25k – $75k</option>
+              <option>$75k – $250k</option>
+              <option>$250k+</option>
+              <option>Prefer not to say</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="message">Tell us what you're working on</label>
+            <textarea id="message" placeholder="Describe the challenge or opportunity you're facing. The more specific, the better we can assess fit."></textarea>
+          </div>
+          <button type="submit" class="btn-primary" style="width:100%;justify-content:center">
+            INITIATE CONTACT →
+          </button>
+          <p style="font-family:'Space Mono',monospace;font-size:9px;letter-spacing:0.12em;color:var(--text-muted);text-align:center;margin-top:16px;line-height:1.8">
+            YOUR INFORMATION IS ENCRYPTED IN TRANSIT AND NEVER SOLD.<br>
+            WE WILL RESPOND WITHIN 24 HOURS.
+          </p>
+        </form>
+      </div><!-- /contact-form -->
+
+    </div>
+  </div><!-- /contact-grid-wrapper -->
+
+</div><!-- /page-content -->
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="index.html" class="nav-logo" style="text-decoration:none">
+        <div class="logo-mark">J</div>
+        JKP<span style="color:var(--cyan)">LABS</span>
+      </a>
+      <p>We architect the systems that define what organizations are capable of. Intelligence. Engineered.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="services.html#workflow">Quantum Workflow</a></li>
+        <li><a href="services.html#apps">App Engineering</a></li>
+        <li><a href="services.html#intelligence">Product Intelligence</a></li>
+        <li><a href="services.html#consulting">Consulting</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="about.html">About</a></li>
+        <li><a href="about.html#team">Team</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Legal</h4>
+      <ul>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms of Service</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">© 2026 JKP Labs. All rights reserved.</span>
+    <div class="footer-status">
+      <div class="status-dot"></div>
+      All Systems Operational
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

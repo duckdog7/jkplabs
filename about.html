@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About — JKP Labs</title>
+  <meta name="description" content="JKP Labs — who we are, what we believe, and how we think about the work.">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='4' fill='%2302020d'/><text x='6' y='22' font-size='16' font-family='monospace' fill='%2300f0ff'>J</text></svg>">
+  <style>
+    .about-full-image {
+      width: 100%;
+      max-height: 520px;
+      object-fit: cover;
+      filter: saturate(0.5) brightness(0.4);
+      display: block;
+      position: relative;
+      z-index: 10;
+    }
+    .about-full-wrap {
+      position: relative;
+      z-index: 10;
+    }
+    .about-full-wrap::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 200px;
+      background: linear-gradient(transparent, var(--bg-deep));
+    }
+    .manifesto {
+      padding: 80px 48px;
+      max-width: 900px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 10;
+    }
+    .manifesto p {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: clamp(20px, 2.5vw, 30px);
+      font-weight: 400;
+      line-height: 1.5;
+      color: rgba(232, 232, 255, 0.7);
+      margin-bottom: 32px;
+    }
+    .manifesto p strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+    .manifesto p em {
+      color: var(--cyan);
+      font-style: normal;
+    }
+    .section-divider {
+      width: 100%;
+      height: 1px;
+      background: var(--border);
+      margin: 0;
+    }
+  </style>
+</head>
+<body>
+
+<canvas id="bg-canvas"></canvas>
+
+<!-- NAV -->
+<nav>
+  <a href="index.html" class="nav-logo">
+    <div class="logo-mark">J</div>
+    JKP<span>LABS</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="about.html" class="active">About</a></li>
+    <li><a href="contact.html" class="nav-cta">Engage</a></li>
+  </ul>
+</nav>
+
+<div class="page-content">
+
+  <!-- PAGE HERO -->
+  <div class="page-hero" style="padding-bottom:40px">
+    <div class="page-hero-tag">About JKP Labs</div>
+    <h1 class="page-hero-title">
+      The Lab That<br><span class="accent">Ships.</span>
+    </h1>
+    <p class="page-hero-desc">
+      We're a small team with an unusually high tolerance for ambiguity and an unusually low tolerance for work that doesn't matter.
+    </p>
+  </div>
+
+  <!-- FULL IMAGE -->
+  <div class="about-full-wrap" style="position:relative;z-index:10">
+    <img
+      class="about-full-image"
+      src="https://image.pollinations.ai/prompt/futuristic%20technology%20team%20working%20dark%20lab%20holographic%20interfaces%20neon%20blue%20collaboration%20cinematic?width=1400&height=520&seed=2241&nologo=true&model=flux"
+      alt="JKP Labs Team"
+      loading="lazy"
+    >
+    <div style="position:absolute;bottom:0;left:0;right:0;height:200px;background:linear-gradient(transparent,#02020d);z-index:2"></div>
+  </div>
+
+  <!-- MANIFESTO -->
+  <div class="manifesto">
+    <p class="reveal">
+      <strong>We founded JKP Labs</strong> because we kept seeing the same problem: organizations that knew what they needed to build, but couldn't build it — not for lack of talent, but for lack of a clear path from intention to execution.
+    </p>
+    <p class="reveal">
+      Most consulting firms sell you a <em>framework</em>. We sell you the outcome the framework is supposed to produce. There's a significant difference. A framework is a map. We build the road.
+    </p>
+    <p class="reveal">
+      <strong>We're engineers first</strong>, strategists second, and designers when the situation demands it. Our team has shipped consumer products at scale, rebuilt the operational infrastructure of organizations that were running on institutional memory and spreadsheets, and built intelligence layers into products that previously had none.
+    </p>
+    <p class="reveal">
+      We work with a small number of clients at any given time. <em>Deliberately.</em> Because the kind of work we do requires depth that breadth destroys.
+    </p>
+  </div>
+
+  <div class="section-divider" style="position:relative;z-index:10"></div>
+
+  <!-- ABOUT CONTENT -->
+  <div class="about-content" id="values">
+
+    <!-- Values -->
+    <div class="section-header reveal" style="text-align:center;margin-bottom:60px">
+      <span class="section-tag">// Operating Principles</span>
+      <h2 class="section-title">What We Believe</h2>
+    </div>
+    <div class="values-grid" style="margin-bottom:120px">
+      <div class="value-card reveal">
+        <div style="font-size:28px;margin-bottom:16px">⬡</div>
+        <h3>Clarity is the product.</h3>
+        <p>If we can't explain what we're doing and why in plain language, the work isn't done. Complexity that can't be communicated is complexity that can't be owned by your organization.</p>
+      </div>
+      <div class="value-card reveal">
+        <div style="font-size:28px;margin-bottom:16px;color:var(--purple)">◈</div>
+        <h3>Depth over breadth.</h3>
+        <p>We take on fewer clients and go deeper. A surface-level engagement that doesn't change anything is a bad use of everyone's time and money. We'd rather decline the work than do it wrong.</p>
+      </div>
+      <div class="value-card reveal">
+        <div style="font-size:28px;margin-bottom:16px;color:var(--green)">◉</div>
+        <h3>We build things that last.</h3>
+        <p>Every system we design is built to be owned and extended by your team without us. We document. We transfer knowledge. We don't engineer lock-in.</p>
+      </div>
+      <div class="value-card reveal">
+        <div style="font-size:28px;margin-bottom:16px;color:var(--cyan)">⬢</div>
+        <h3>Intelligence over process.</h3>
+        <p>We respect the humans in the loop. We automate the things that don't need a human. We keep humans where judgment matters. The line between those two is where most organizations get it wrong.</p>
+      </div>
+      <div class="value-card reveal">
+        <div style="font-size:28px;margin-bottom:16px;color:var(--purple)">◎</div>
+        <h3>Ship, then improve.</h3>
+        <p>We have zero interest in perfecting things in isolation. Real systems get stress-tested against reality. We build toward production from day one, not as a final destination.</p>
+      </div>
+      <div class="value-card reveal">
+        <div style="font-size:28px;margin-bottom:16px;color:var(--green)">⬟</div>
+        <h3>Honesty over comfort.</h3>
+        <p>If we think you're solving the wrong problem, we'll tell you. If the timeline you're proposing can't work, we'll say so before we start. We'd rather be briefly uncomfortable than broadly wrong.</p>
+      </div>
+    </div>
+
+    <!-- Team -->
+    <div id="team">
+      <div class="section-header reveal" style="text-align:center;margin-bottom:60px">
+        <span class="section-tag">// The People</span>
+        <h2 class="section-title">Core Team</h2>
+        <p class="section-desc">Small, experienced, and deliberately generalist. We've all shipped things that real people use.</p>
+      </div>
+      <div class="team-grid">
+        <div class="team-card reveal">
+          <img
+            src="https://image.pollinations.ai/prompt/professional%20portrait%20futuristic%20studio%20dark%20background%20neon%20blue%20dramatic%20lighting%20person%20engineer%20male?width=400&height=520&seed=1001&nologo=true&model=flux"
+            alt="Kael Morrow"
+            loading="lazy"
+          >
+          <div class="team-info">
+            <div class="team-name">Kael Morrow</div>
+            <div class="team-role">Founder · Systems</div>
+          </div>
+        </div>
+        <div class="team-card reveal">
+          <img
+            src="https://image.pollinations.ai/prompt/professional%20portrait%20futuristic%20studio%20dark%20background%20neon%20purple%20dramatic%20lighting%20person%20designer%20female?width=400&height=520&seed=2002&nologo=true&model=flux"
+            alt="Sasha Lin"
+            loading="lazy"
+          >
+          <div class="team-info">
+            <div class="team-name">Sasha Lin</div>
+            <div class="team-role">Design · Cognition</div>
+          </div>
+        </div>
+        <div class="team-card reveal">
+          <img
+            src="https://image.pollinations.ai/prompt/professional%20portrait%20futuristic%20studio%20dark%20background%20neon%20green%20dramatic%20lighting%20person%20engineer%20male?width=400&height=520&seed=3003&nologo=true&model=flux"
+            alt="Dex Faraday"
+            loading="lazy"
+          >
+          <div class="team-info">
+            <div class="team-name">Dex Faraday</div>
+            <div class="team-role">Engineering · Scale</div>
+          </div>
+        </div>
+        <div class="team-card reveal">
+          <img
+            src="https://image.pollinations.ai/prompt/professional%20portrait%20futuristic%20studio%20dark%20background%20cyan%20blue%20dramatic%20lighting%20person%20strategist%20female?width=400&height=520&seed=4004&nologo=true&model=flux"
+            alt="Mira Kasari"
+            loading="lazy"
+          >
+          <div class="team-info">
+            <div class="team-name">Mira Kasari</div>
+            <div class="team-role">Strategy · Intelligence</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /about-content -->
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <h2 class="cta-title reveal">Work With Us</h2>
+    <p class="cta-desc reveal">We take on a small number of new engagements each quarter. If you think there's a fit, let's find out.</p>
+    <div class="reveal">
+      <a href="contact.html" class="btn-primary">Start a Conversation →</a>
+    </div>
+  </section>
+
+</div><!-- /page-content -->
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="index.html" class="nav-logo" style="text-decoration:none">
+        <div class="logo-mark">J</div>
+        JKP<span style="color:var(--cyan)">LABS</span>
+      </a>
+      <p>We architect the systems that define what organizations are capable of. Intelligence. Engineered.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="services.html#workflow">Quantum Workflow</a></li>
+        <li><a href="services.html#apps">App Engineering</a></li>
+        <li><a href="services.html#intelligence">Product Intelligence</a></li>
+        <li><a href="services.html#consulting">Consulting</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="about.html">About</a></li>
+        <li><a href="#team">Team</a></li>
+        <li><a href="#values">Values</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Legal</h4>
+      <ul>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms of Service</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">© 2026 JKP Labs. All rights reserved.</span>
+    <div class="footer-status">
+      <div class="status-dot"></div>
+      All Systems Operational
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>
